@@ -62,7 +62,7 @@ async def update_user(update_user_data:update_user,db:Session=Depends(get_db)):
             db.commit()
             return {"message":f"User Updated Successfully"}
         else:
-            return HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Wrong password")
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Wrong password")
 
 @app.delete("/delete_user")
 async def delete_user(delete_user_data:delete_user,db=Depends(get_db)):
